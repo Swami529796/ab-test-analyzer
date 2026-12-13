@@ -1,0 +1,30 @@
+# Settings for ab_test.py. Every value can also be overridden on the command line.
+
+data: data/test_moderate_effect.csv     # one row per user (visitor)
+output: output                          # workbook, HTML report and charts go here
+
+columns:                                # the names used in YOUR file
+  user: user_id                         # optional: needed for the duplicate-user check
+  variant: variant
+  converted: converted                  # 1 = converted, 0 = did not
+  revenue: revenue                      # optional: revenue per user, 0 if no purchase
+  date: date                            # optional: needed for the duration and novelty checks
+  segments: [device, customer_type]     # optional: exploratory breakdowns
+
+control: A                              # the variant everything else is compared with
+intended_split:                         # leave empty for an equal split, or e.g. {A: 50, B: 25, C: 25}
+
+alpha: 0.05                             # significance level: accepted chance of a false alarm
+power: 0.80                             # chance of catching an effect of the planned size
+min_worthwhile_lift: 0.05               # relative lift below which a change is not worth shipping (5%)
+
+plan:                                   # what the test was designed to detect (used for the sample check)
+  baseline: 0.20                        # control conversion rate expected before the test
+  mde: 0.15                             # minimum detectable effect, relative (+15%)
+planned_users_per_variant: auto         # a number, or "auto" to work it out from the plan above
+
+srm_threshold: 0.001                    # sample ratio mismatch fails below this p-value
+max_duplicate_share: 0.01               # more than 1% of users in two variants fails the test
+bootstrap_samples: 2000
+bayes_draws: 200000
+seed: 2026
